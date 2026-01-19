@@ -1,0 +1,105 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Current Affairs</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        AI-Powered Current Affairs Platform for UPSC & BPSC
+    </div>
+
+    <!-- CONTROLS -->
+<div class="controls">
+    <a href="?lang={% if lang == 'hi' %}en{% else %}hi{% endif %}">
+        <button>
+            {% if lang == "hi" %}English{% else %}Hindi{% endif %}
+        </button>
+    </a>
+
+
+    <div class="search-box">
+        <input type="text" placeholder="Search News">
+        <button>Search</button>
+    </div>
+</div>
+
+
+    <!-- CATEGORIES (UI only for now) -->
+    <div class="categories">
+        <span>All</span>
+        <span>Sports</span>
+        <span>Education</span>
+        <span>Health</span>
+        <span>Economy</span>
+        <span>Polity</span>
+        <span>Science</span>
+    </div>
+
+    <!-- NEWS FEED -->
+    <h2 class="section-title">Current Affairs News Feed</h2>
+
+    <div class="news-grid">
+
+        {% for n in news %}
+            <div class="news-card">
+
+                <div class="card-label">News Article</div>
+
+                <div class="card-image">
+                    {% if n.image_url %}
+                        <img src="{{ n.image_url }}" alt="news image">
+                    {% endif %}
+                </div>
+
+                <div class="card-body">
+                    <h3 class="headline">{{ n.title }}</h3>
+
+                    <p class="date-summary">
+                        {{ n.date_raw }} |
+                        {{ n.content|truncatewords:20 }}
+                    </p>
+                </div>
+
+                <div class="card-actions">
+                    <a href="{{ n.url }}" target="_blank">
+                        <button class="view-btn">View More</button>
+                    </a>
+
+                    <button class="practice-btn"
+                        data-prid="{{ n.prid }}"
+                        data-lang="{{ lang }}">
+                        Practice Now
+                    </button>
+                </div>
+
+                <div class="practice-menu hidden">
+                    <button class="mcq-btn">MCQ Quiz</button>
+                    <button class="oneword-btn">One Word</button>
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+        <div id="practiceModal" class="hidden">
+            <div id="practiceContent"></div>
+            <button onclick="closePractice()">Close</button>
+        </div>
+
+
+    </div>
+
+</div>
+
+<script src="{% static 'js/main.js' %}"></script>
+<script src="{% static 'js/practice.js' %}"></script>
+</body>
+</html>
